@@ -57,7 +57,10 @@ export class AdsConnectorToolsService {
   async connectionStatus(workspaceId: string, args: UnknownRecord = {}): Promise<ToolResult> {
     return this.run(workspaceId, 'ads.connection_status', args, async () => {
       const status = await this.connector.getStatus(workspaceId);
-      return { success: true, data: status };
+      return {
+        success: true,
+        data: status,
+      };
     });
   }
 
@@ -80,12 +83,18 @@ export class AdsConnectorToolsService {
               session.loginCustomerId,
             )),
           );
-        } catch {
-          // Honest empty list when Google is disconnected.
+        } catch (error) {
+          const message = error instanceof Error ? error.message : 'google_ads_list_failed';
+          if (message !== 'google_ads_not_connected') {
+            throw error;
+          }
         }
       }
       await this.store.upsertAccounts(workspaceId, accounts);
-      return { success: true, data: { accounts } };
+      return {
+        success: true,
+        data: { accounts },
+      };
     });
   }
 

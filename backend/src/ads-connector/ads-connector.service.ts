@@ -238,7 +238,11 @@ export class AdsConnectorService {
       }
       const accounts = await this.meta.listAdAccounts(token);
       await this.store.upsertAccounts(workspaceId, accounts);
-      return { ok: true, platform, accounts };
+      return {
+        ok: true,
+        platform,
+        accounts,
+      };
     }
     const session = await this.resolveGoogleSession(workspaceId);
     const accounts = await this.google.listAccessibleCustomers(
@@ -246,7 +250,11 @@ export class AdsConnectorService {
       session.loginCustomerId,
     );
     await this.store.upsertAccounts(workspaceId, accounts);
-    return { ok: true, platform, accounts };
+    return {
+      ok: true,
+      platform,
+      accounts,
+    };
   }
 
   async disconnect(workspaceId: string, platform: AdsPlatform, email?: string | null) {

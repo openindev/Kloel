@@ -66,7 +66,10 @@ export class AdsConnectorMutationsService {
       } else {
         await this.mutateGoogleStatus(workspaceId, args, status);
       }
-      return { success: true, data: { platform, entityId, status } };
+      return {
+        success: true,
+        data: { platform, entityId, status },
+      };
     });
   }
 
@@ -95,7 +98,11 @@ export class AdsConnectorMutationsService {
         return { success: false, error: 'entity_id_required' };
       }
       if (guard.dryRun) {
-        return { success: true, dryRun: true, data: { platform, entityId, dailyBudgetCents } };
+        return {
+          success: true,
+          dryRun: true,
+          data: { platform, entityId, dailyBudgetCents },
+        };
       }
       if (platform === 'meta') {
         const token = await this.requireMetaToken(workspaceId);
@@ -119,7 +126,10 @@ export class AdsConnectorMutationsService {
           session.loginCustomerId,
         );
       }
-      return { success: true, data: { platform, entityId, dailyBudgetCents } };
+      return {
+        success: true,
+        data: { platform, entityId, dailyBudgetCents },
+      };
     });
   }
 
@@ -165,7 +175,10 @@ export class AdsConnectorMutationsService {
           dailyBudgetCents,
           asString(args.objective) || 'OUTCOME_TRAFFIC',
         );
-        return { success: true, data: { platform, accountId, campaignId: created.id, status } };
+        return {
+          success: true,
+          data: { platform, accountId, campaignId: created.id, status },
+        };
       }
       const created = await this.createGoogleCampaignPaused(
         workspaceId,
@@ -173,7 +186,10 @@ export class AdsConnectorMutationsService {
         name,
         dailyBudgetCents,
       );
-      return { success: true, data: { platform, accountId, ...created, status } };
+      return {
+        success: true,
+        data: { platform, accountId, ...created, status },
+      };
     });
   }
 

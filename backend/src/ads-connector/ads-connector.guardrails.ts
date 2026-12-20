@@ -32,7 +32,10 @@ export function evaluateBudgetCap(
       error: `daily_budget_exceeds_cap:${maxDailyBudgetCents}`,
     };
   }
-  return { ok: true, dryRun: false };
+  return {
+    ok: true,
+    dryRun: false,
+  };
 }
 
 export function evaluateMutationGuardrails(
@@ -40,7 +43,10 @@ export function evaluateMutationGuardrails(
   options: { destructive?: boolean } = {},
 ): AdsGuardrailDecision {
   if (intent.dryRun === true) {
-    return { ok: true, dryRun: true };
+    return {
+      ok: true,
+      dryRun: true,
+    };
   }
   if (options.destructive !== false && intent.confirm !== true) {
     return {
@@ -49,7 +55,10 @@ export function evaluateMutationGuardrails(
       requiresConfirmation: true,
     };
   }
-  return { ok: true, dryRun: false };
+  return {
+    ok: true,
+    dryRun: false,
+  };
 }
 
 export function forcePausedStatus(): 'PAUSED' {
