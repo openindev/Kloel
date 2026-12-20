@@ -506,22 +506,23 @@ async function filterAdsConnectorToolsForWorkspace(
   workspaceId: string | undefined,
   prisma: PrismaService,
 ): Promise<typeof KLOEL_CHAT_TOOLS> {
-  if (!workspaceId) {
-    return tools.filter((tool) => {
+  const hideAdsTools = () =>
+    tools.filter((tool) => {
       const name = 'function' in tool ? tool.function?.name : undefined;
       return typeof name !== 'string' || !isAdsConnectorToolName(name);
     });
+  if (!workspaceId || typeof prisma.agent?.findMany !== 'function') {
+    return hideAdsTools();
   }
-  const agents = await prisma.agent.findMany({
-    where: { workspaceId, deletedAt: null },
-    select: { email: true },
-  });
-  const enabled = agents.some((agent) => isAdsConnectorEmailAllowed(agent.email));
-  if (enabled) {
-    return tools;
+  try {
+    const agents = await prisma.agent.findMany({
+      where: { workspaceId, deletedAt: null },
+      select: { email: true },
+    });
+    const enabled = agents.some((agent) => isAdsConnectorEmailAllowed(agent.email));
+    return enabled ? tools : hideAdsTools();
+  } catch (error) {
+    void error;
+    return hideAdsTools();
   }
-  return tools.filter((tool) => {
-    const name = 'function' in tool ? tool.function?.name : undefined;
-    return typeof name !== 'string' || !isAdsConnectorToolName(name);
-  });
 }
