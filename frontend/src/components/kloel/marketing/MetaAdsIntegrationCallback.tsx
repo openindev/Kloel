@@ -71,9 +71,20 @@ export function MetaAdsIntegrationCallback() {
       >
         <h1>{kloelT('Meta Ads')}</h1>
         <p>{status}</p>
-        <Link href="/anuncios/conexoes" style={{ color: colors.ember.primary, fontWeight: 700 }}>
+        <Link
+          href="/anuncios/conexoes?platform=meta"
+          style={{ color: colors.ember.primary, fontWeight: 700 }}
+        >
           {kloelT('Voltar para conexoes de anuncios')}
         </Link>
+        <div style={{ marginTop: 10 }}>
+          <Link
+            href="/settings?section=apps"
+            style={{ color: colors.ember.primary, fontWeight: 700 }}
+          >
+            {kloelT('Voltar para Integracoes')}
+          </Link>
+        </div>
       </div>
     </main>
   );

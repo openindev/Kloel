@@ -4,6 +4,8 @@ import { kloelT } from '@/lib/i18n/t';
 import { colors, radius } from '@/lib/design-tokens';
 import { apiFetch } from '@/lib/api';
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { MONO, SORA } from './AnunciosShared';
 
 type AdsAccount = {
@@ -68,6 +70,8 @@ export function AdsConnectorPanel() {
   const [googleRefreshToken, setGoogleRefreshToken] = useState('');
   const [googleCustomerId, setGoogleCustomerId] = useState('');
   const [googleLoginCustomerId, setGoogleLoginCustomerId] = useState('');
+  const searchParams = useSearchParams();
+  const focusedPlatform = searchParams?.get('platform');
 
   const load = useCallback(async () => {
     const access = await apiFetch<{ enabled?: boolean }>('/ads-connector/access');
@@ -135,10 +139,19 @@ export function AdsConnectorPanel() {
             {message}
           </div>
         ) : null}
+        <div style={{ marginTop: 10 }}>
+          <Link
+            href="/settings?section=apps"
+            style={{ color: colors.ember.primary, fontFamily: SORA }}
+          >
+            {kloelT('Voltar para Integracoes')}
+          </Link>
+        </div>
       </div>
 
       <PlatformCard
         title="Meta Ads"
+        focused={focusedPlatform === 'meta'}
         platform={status?.platforms.meta}
         onConnectOauth={() =>
           run('Abrindo OAuth da Meta...', async () => {
@@ -207,6 +220,7 @@ export function AdsConnectorPanel() {
 
       <PlatformCard
         title="Google Ads"
+        focused={focusedPlatform === 'google'}
         platform={status?.platforms.google}
         onConnectOauth={() =>
           run('Abrindo OAuth do Google Ads...', async () => {
@@ -292,6 +306,7 @@ export function AdsConnectorPanel() {
 function PlatformCard({
   title,
   platform,
+  focused = false,
   onConnectOauth,
   onTest,
   onDisconnect,
@@ -299,13 +314,20 @@ function PlatformCard({
 }: {
   title: string;
   platform?: PlatformStatus | undefined;
+  focused?: boolean;
   onConnectOauth: () => void | Promise<void>;
   onTest: () => void | Promise<void>;
   onDisconnect: () => void | Promise<void>;
   children: React.ReactNode;
 }) {
   return (
-    <div style={cardStyle}>
+    <div
+      id={title === 'Meta Ads' ? 'ads-connector-meta' : 'ads-connector-google'}
+      style={{
+        ...cardStyle,
+        borderColor: focused ? colors.ember.primary : 'var(--app-border-primary)',
+      }}
+    >
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 10 }}>
         <div style={{ fontFamily: SORA, fontWeight: 700 }}>{kloelT(title)}</div>
         <div style={{ fontFamily: MONO, color: 'var(--app-text-secondary)' }}>

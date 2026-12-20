@@ -9,6 +9,10 @@ vi.mock('@/lib/api', () => ({
   apiFetch: (...args: unknown[]) => apiFetchMock(...args),
 }));
 
+vi.mock('next/navigation', () => ({
+  useSearchParams: () => new URLSearchParams('platform=meta'),
+}));
+
 describe('AdsConnectorPanel', () => {
   beforeEach(() => {
     apiFetchMock.mockReset();

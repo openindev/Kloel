@@ -82,6 +82,11 @@ export function GoogleAdsIntegrationCallback() {
         <Link href="/marketing/google-ads" style={{ color: GOOGLE_ADS_COLOR, fontWeight: 700 }}>
           {kloelT('Voltar para Google Ads Marketing')}
         </Link>
+        <div style={{ marginTop: 10 }}>
+          <Link href="/settings?section=apps" style={{ color: GOOGLE_ADS_COLOR, fontWeight: 700 }}>
+            {kloelT('Voltar para Integracoes')}
+          </Link>
+        </div>
       </div>
     </main>
   );

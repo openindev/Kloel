@@ -58,7 +58,7 @@ Modo teste: refresh token + Customer ID (+ Login Customer ID opcional).
 ## Passos para `parise.angelo@gmail.com`
 
 1. Entrar no Kloel com `parise.angelo@gmail.com`.
-2. Abrir `/anuncios/conexoes`.
+2. Abrir `/settings?section=apps`, secao **Marketing**, ou `/anuncios/conexoes`.
 3. Meta Ads:
    - OAuth: clicar **Conectar com OAuth**, ou
    - Teste: colar Access Token + Ad Account ID e clicar **Conectar token de teste**.
