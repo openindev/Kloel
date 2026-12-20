@@ -39,7 +39,7 @@ export interface AdRule {
   fires: number;
 }
 
-export type TabId = 'visao' | 'meta' | 'google' | 'tiktok' | 'track' | 'rules';
+export type TabId = 'visao' | 'meta' | 'google' | 'tiktok' | 'track' | 'rules' | 'conexoes';
 
 export const PLATFORM_DEFAULTS: Record<PlatformKey, PlatformData> = {
   meta: {

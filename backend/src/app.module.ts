@@ -55,6 +55,7 @@ import { AffiliateModule } from './affiliate/affiliate.module';
 import { MindKnowledgeModule } from './kloel/mind/knowledge/knowledge.module';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { AnunciosModule } from './anuncios/anuncios.module';
+import { AdsConnectorModule } from './ads-connector/ads-connector.module';
 import { AudioModule } from './audio/audio.module';
 import { AuditModule } from './audit/audit.module';
 import { getJwtSecret } from './auth/jwt-config';
@@ -332,6 +333,7 @@ function setRedisClientListenerBudget(client: Redis): void {
     LegitModule, // ⚖️ Camada LEGIT — Legal & Regulatory Compliance (LGPD/GDPR/CCPA, policies, consent, regulated content, image rights, risk flags, legal consult)
     VtierModule, // V-tier certification — V1..V16 runtime verification (cognitive organism)
     AnunciosModule, // 📊 Anuncios — Meta/Google/TikTok ad accounts, campaigns, insights
+    AdsConnectorModule, // Meta Ads + Google Ads MCP connector (allowlisted MVP)
     TikTokAdsModule, // 🎵 TikTok Ads — OAuth + Events API + sync
     AdminModule, // adm.kloel.com identity, audit, permissions (SP-0..2)
     PaymentsModule, // 💳 Stripe Connect — split, ledger, fraud, charge, webhook (FASES 1-7)

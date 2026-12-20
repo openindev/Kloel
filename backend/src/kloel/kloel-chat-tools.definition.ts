@@ -3,6 +3,7 @@ import { KLOEL_CHAT_TOOLS_MEDIA_BILLING } from './kloel-chat-tools-b.definition'
 import { KLOEL_CHAT_TOOLS_SETTINGS_CAMPAIGNS } from './kloel-chat-tools.definition-extras';
 import { KLOEL_CHAT_TOOLS_CODE } from './kloel-code-tools.definition';
 import { KLOEL_CHAT_TOOLS_QUERY } from './kloel-chat-tools.definition-query';
+import { KLOEL_CHAT_TOOLS_ADS } from './kloel-chat-tools.definition-ads';
 
 /** Core tool definitions (products, automation, metrics, payments, whatsapp, leads). */
 const KLOEL_CHAT_TOOLS_CORE: ChatCompletionTool[] = [
@@ -402,6 +403,7 @@ export const KLOEL_CHAT_TOOLS: ChatCompletionTool[] = [
   ...KLOEL_CHAT_TOOLS_SETTINGS_CAMPAIGNS,
   ...KLOEL_CHAT_TOOLS_CODE,
   ...KLOEL_CHAT_TOOLS_QUERY,
+  ...KLOEL_CHAT_TOOLS_ADS,
 ];
 
 const KLOEL_SAFE_READ_TOOL_NAMES = [
@@ -440,6 +442,12 @@ const KLOEL_SAFE_READ_TOOL_NAMES = [
   'list_subscriptions',
   'get_abandonments',
   'validate_coupon',
+  'ads.connection_status',
+  'ads.list_accounts',
+  'ads.list_campaigns',
+  'ads.list_adsets',
+  'ads.list_ads',
+  'ads.get_insights',
 ] as const;
 
 function isFunctionChatTool(

@@ -26,19 +26,24 @@ export function GoogleAdsIntegrationCallback() {
       return;
     }
 
-    void apiFetch<{
-      connected?: boolean;
-      status?: string;
-      providerMessage?: string | null;
-    }>('/marketing/connect/google-ads/complete', {
+    const redirectUri = `${window.location.origin}/integrations/google-ads/callback`;
+    void apiFetch<{ connected?: boolean }>('/ads-connector/google/complete', {
       method: 'POST',
-      body: {
-        code,
-        state,
-        redirectUri: `${window.location.origin}/integrations/google-ads/callback`,
-      },
+      body: { code, state, redirectUri },
     })
-      .then((response) => {
+      .then(async (connectorResponse) => {
+        if (connectorResponse.data?.connected === true) {
+          setStatus('Google Ads conectado com sucesso.');
+          return;
+        }
+        const response = await apiFetch<{
+          connected?: boolean;
+          status?: string;
+          providerMessage?: string | null;
+        }>('/marketing/connect/google-ads/complete', {
+          method: 'POST',
+          body: { code, state, redirectUri },
+        });
         if (response.error) {
           setStatus(response.error);
           return;
@@ -50,6 +55,7 @@ export function GoogleAdsIntegrationCallback() {
         setStatus(
           response.data?.providerMessage ||
             response.data?.status ||
+            connectorResponse.error ||
             'Falha ao conectar Google Ads.',
         );
       })

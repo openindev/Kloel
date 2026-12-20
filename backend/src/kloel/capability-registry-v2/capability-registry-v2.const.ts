@@ -13,6 +13,7 @@ import { TIER_9_WALLET_CAPABILITIES } from './partitions/tier-9-wallet';
 import { TIER_10_REPORTS_CAPABILITIES } from './partitions/tier-10-reports';
 import { TIER_11_CONFIGURATION_CAPABILITIES } from './partitions/tier-11-configuration';
 import { TIER_12_MARKETING_CAPABILITIES } from './partitions/tier-12-marketing';
+import { TIER_13_ADS_CAPABILITIES } from './partitions/tier-13-ads';
 
 /**
  * KLOEL CAPABILITY REGISTRY — Single source of truth.
@@ -37,6 +38,7 @@ export const CAPABILITY_DEFINITIONS: CapabilityDefinition[] = [
   ...TIER_10_REPORTS_CAPABILITIES,
   ...TIER_11_CONFIGURATION_CAPABILITIES,
   ...TIER_12_MARKETING_CAPABILITIES,
+  ...TIER_13_ADS_CAPABILITIES,
 ];
 
 export const CAPABILITY_MAP = new Map<string, CapabilityDefinition>(
@@ -66,4 +68,5 @@ export {
   TIER_10_REPORTS_CAPABILITIES,
   TIER_11_CONFIGURATION_CAPABILITIES,
   TIER_12_MARKETING_CAPABILITIES,
+  TIER_13_ADS_CAPABILITIES,
 };

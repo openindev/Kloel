@@ -50,6 +50,7 @@ import { ChannelService } from './services-v2/channel.service';
 import { MessagingService } from './services-v2/messaging.service';
 import { AgentJobService } from './services-v2/agent-job.service';
 import { SearchService } from './services-v2/search.service';
+import { AdsConnectorToolsService } from '../ads-connector/ads-connector.tools.service';
 import { AudioService } from './audio.service';
 import { PixelService } from './services-v2/pixel.service';
 
@@ -139,6 +140,7 @@ export function getServiceTokenMap(): Map<string, ServiceToken> {
     ['MessagingService', MessagingService],
     ['AgentJobService', AgentJobService],
     ['SearchService', SearchService],
+    ['AdsConnectorToolsService', AdsConnectorToolsService],
   ]);
   serviceTokenMap = map;
   return map;
