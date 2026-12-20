@@ -65,6 +65,7 @@ npm --prefix worker run build
 - `docs/PRODUCTION_READINESS.md`: production readiness checklist.
 - `docs/deployment/env-vars.md`: environment variables.
 - `docs/runbooks/`: focused operational runbooks.
+- `docs/runbooks/ads-connector-mvp.md`: Meta Ads and Google Ads MCP connector MVP.
 - `docs/compliance/`: compliance and external-provider submission notes.
 - `docs/architecture/`: current canonical product contracts.
 - `docs/contracts/`: domain contracts.

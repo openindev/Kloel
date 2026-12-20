@@ -13,6 +13,7 @@ import { WarRoomDashboard } from './WarRoomDashboard';
 import { PlatformDetailTab } from './PlatformDetailTab';
 import { TrackingDashboard } from './TrackingDashboard';
 import { RuleEngineHub } from './RuleEngineHub';
+import { AdsConnectorPanel } from './AdsConnectorPanel';
 import { SORA } from './AnunciosShared';
 import type { Campaign, PlatformKey, PlatformData, TabId } from './anuncios-types';
 import { PLATFORM_DEFAULTS } from './anuncios-types';
@@ -332,6 +333,7 @@ export default function AnunciosView({ defaultTab = 'visao' }: { defaultTab?: st
         )}
         {tab === 'track' && <TrackingDashboard focus={requestedFocus ?? ''} />}
         {tab === 'rules' && <RuleEngineHub />}
+        {tab === 'conexoes' && <AdsConnectorPanel />}
       </div>
     </div>
   );

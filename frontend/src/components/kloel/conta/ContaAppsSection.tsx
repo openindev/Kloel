@@ -7,6 +7,7 @@ import { swrFetcher } from '@/lib/fetcher';
 import { kloelT } from '@/lib/i18n/t';
 import { SORA } from './ContaConstants';
 import { MetaConnectSection } from './ContaMetaConnectSection';
+import { ContaMarketingAdsSection } from './ContaMarketingAdsSection';
 import type { SettingsSectionKey } from './ContaTypes';
 
 interface ContaAppsSectionProps {
@@ -289,7 +290,11 @@ export function ContaAppsSection({ handleSelectSection, router }: ContaAppsSecti
         status: whatsapp?.degradedReason || whatsapp?.status,
         configured: whatsapp?.providerAvailable,
       }),
-      tone: connectionTone({ loading: connectLoading, error: connectError, connected: whatsapp?.connected }),
+      tone: connectionTone({
+        loading: connectLoading,
+        error: connectError,
+        connected: whatsapp?.connected,
+      }),
       cta: 'Abrir inbox',
       action: () => router.push('/inbox'),
     },
@@ -298,8 +303,16 @@ export function ContaAppsSection({ handleSelectSection, router }: ContaAppsSecti
       status: metaStatus,
       tone: metaUnavailable
         ? 'error'
-        : connectionTone({ loading: connectLoading, error: connectError, connected: meta?.connected }),
-      cta: meta?.connected ? 'Abrir anuncios' : metaUnavailable ? 'Meta indisponivel' : 'Conectar Meta',
+        : connectionTone({
+            loading: connectLoading,
+            error: connectError,
+            connected: meta?.connected,
+          }),
+      cta: meta?.connected
+        ? 'Abrir anuncios'
+        : metaUnavailable
+          ? 'Meta indisponivel'
+          : 'Conectar Meta',
       action: () => router.push(meta?.connected ? '/anuncios' : '/marketing/whatsapp'),
       disabled: metaUnavailable,
       disabledReason: metaUnavailable ? 'Configure as credenciais Meta para conectar.' : undefined,
@@ -329,7 +342,11 @@ export function ContaAppsSection({ handleSelectSection, router }: ContaAppsSecti
         connected: tiktok?.connected,
         status: tiktok?.status,
       }),
-      tone: connectionTone({ loading: connectLoading, error: connectError, connected: tiktok?.connected }),
+      tone: connectionTone({
+        loading: connectLoading,
+        error: connectError,
+        connected: tiktok?.connected,
+      }),
       cta: tiktok?.connected ? 'Abrir TikTok' : 'Conectar TikTok',
       action: () => router.push('/marketing/tiktok'),
     },
@@ -342,7 +359,11 @@ export function ContaAppsSection({ handleSelectSection, router }: ContaAppsSecti
         status: email?.status,
         configured: email?.providerAvailable,
       }),
-      tone: connectionTone({ loading: connectLoading, error: connectError, connected: email?.connected }),
+      tone: connectionTone({
+        loading: connectLoading,
+        error: connectError,
+        connected: email?.connected,
+      }),
       cta: email?.connected ? 'Abrir email' : 'Conectar email',
       action: () => router.push('/marketing/email'),
     },
@@ -380,6 +401,7 @@ export function ContaAppsSection({ handleSelectSection, router }: ContaAppsSecti
           <AppConnectionCard key={app.name} app={app} />
         ))}
       </div>
+      <ContaMarketingAdsSection router={router} />
       <div
         style={{
           background: 'var(--app-bg-card)',

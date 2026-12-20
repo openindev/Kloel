@@ -44,6 +44,7 @@ export const SUB_ROUTES: Record<string, string> = {
   'anuncios-tiktok-ads': '/anuncios/tiktok',
   'anuncios-rastreamento': '/anuncios/rastreamento',
   'anuncios-regras-ia': '/anuncios/regras',
+  'anuncios-conexoes': '/anuncios/conexoes',
   'vendas-gestao-de-vendas': '/vendas',
   'vendas-gestao-de-assinaturas': '/vendas/assinaturas',
   'vendas-gestao-produtos-fisicos': '/vendas/fisicos',

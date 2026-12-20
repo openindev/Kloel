@@ -20,6 +20,8 @@ import { CANONICAL_FALLBACK_SYSTEM_PROMPT } from './kloel.prompts';
 import { SpineEmitterService } from './spine/spine-emitter.service';
 import { chatCompletionWithFallback, LLM_MAX_COMPLETION_TOKENS } from './openai-wrapper';
 import { KLOEL_CHAT_TOOLS } from './kloel-chat-tools.definition';
+import { isAdsConnectorToolName } from '../ads-connector/ads-connector.mcp-tools';
+import { isAdsConnectorEmailAllowed } from '../ads-connector/ads-connector.access';
 import type { ExpertiseLevel, LocalToolExecutor, ReplyMessage } from './kloel-reply-engine.types';
 
 export const KLOEL_STREAM_ABORT_REASON_TIMEOUT = 'request_timeout';
@@ -345,7 +347,11 @@ export async function buildAssistantReplyImpl(
   }
 
   const isChatMode = mode === 'chat';
-  const chatTools = filterChatToolsByAllowedTools(allowedTools);
+  const chatTools = await filterAdsConnectorToolsForWorkspace(
+    filterChatToolsByAllowedTools(allowedTools),
+    workspaceId,
+    prisma,
+  );
   const primaryModel = resolveBackendOpenAIModel(isChatMode ? 'brain' : 'writer');
   const completionStartMs = Date.now();
   const response = await chatCompletionWithFallback(
@@ -493,4 +499,30 @@ function filterChatToolsByAllowedTools(allowedTools?: string[]): typeof KLOEL_CH
     const name = 'function' in tool ? tool.function?.name : undefined;
     return typeof name === 'string' && allowed.has(name);
   });
+}
+
+async function filterAdsConnectorToolsForWorkspace(
+  tools: typeof KLOEL_CHAT_TOOLS,
+  workspaceId: string | undefined,
+  prisma: PrismaService,
+): Promise<typeof KLOEL_CHAT_TOOLS> {
+  const hideAdsTools = () =>
+    tools.filter((tool) => {
+      const name = 'function' in tool ? tool.function?.name : undefined;
+      return typeof name !== 'string' || !isAdsConnectorToolName(name);
+    });
+  if (!workspaceId || typeof prisma.agent?.findMany !== 'function') {
+    return hideAdsTools();
+  }
+  try {
+    const agents = await prisma.agent.findMany({
+      where: { workspaceId, deletedAt: null },
+      select: { email: true },
+    });
+    const enabled = agents.some((agent) => isAdsConnectorEmailAllowed(agent.email));
+    return enabled ? tools : hideAdsTools();
+  } catch (error) {
+    void error;
+    return hideAdsTools();
+  }
 }

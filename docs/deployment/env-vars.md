@@ -67,6 +67,23 @@ for the new production-readiness surface added in this branch.
 | `META_PHONE_NUMBER_ID`               | Railway backend                  | Optional fallback | `123456789`             | Fallback WhatsApp Cloud phone number id                            |
 | `META_WABA_ID`                       | Railway backend                  | Optional fallback | `987654321`             | Fallback WhatsApp Business Account id                              |
 
+## Ads Connector MVP (Meta Ads + Google Ads)
+
+| Variable | Where | Required | Example | Purpose |
+| --- | --- | --- | --- | --- |
+| `ADS_CONNECTOR_MVP_EMAILS` | Railway backend | Recommended | `parise.angelo@gmail.com` | Allowlist for the ads MCP MVP. Defaults to that tester email. Use `*` to expand. |
+| `ADS_CONNECTOR_MAX_DAILY_BUDGET_CENTS` | Railway backend | Optional | `10000` | Safety cap for AI daily budget changes |
+| `ADS_CONNECTOR_STATE_SECRET` | Railway backend | Optional | random secret | Signs ads OAuth `state`. Falls back to `JWT_SECRET` |
+| `META_ADS_OAUTH_REDIRECT_URI` | Railway backend | Recommended | `https://app.kloel.com/integrations/meta-ads/callback` | Meta Ads OAuth callback |
+| `META_TOKEN_ENCRYPTION_KEY` | Railway backend | Production | 32-byte key | Encrypts Meta Ads tokens |
+| `GOOGLE_ADS_CLIENT_ID` | Railway backend | OAuth/test | Google client id | Google Ads OAuth client |
+| `GOOGLE_ADS_CLIENT_SECRET` | Railway backend | OAuth/test | Google client secret | Google Ads OAuth secret |
+| `GOOGLE_ADS_DEVELOPER_TOKEN` | Railway backend | Yes for Google Ads | developer token | Google Ads API developer token |
+| `GOOGLE_ADS_TOKEN_ENCRYPTION_KEY` | Railway backend | Production | 32-byte key | Encrypts Google Ads tokens |
+| `GOOGLE_ADS_LOGIN_CUSTOMER_ID` | Railway backend | Optional | `1234567890` | MCC login customer id |
+| `GOOGLE_ADS_REDIRECT_URI` | Railway backend | Recommended | `https://app.kloel.com/integrations/google-ads/callback` | Google Ads OAuth callback |
+| `GOOGLE_ADS_API_VERSION` | Railway backend | Optional | `v18` | Google Ads API version |
+
 ## Legal / compliance content
 
 | Variable                         | Where           | Required    | Example                 | Purpose                                     |

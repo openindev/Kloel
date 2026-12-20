@@ -11,6 +11,7 @@ export const TABS: { id: TabId; label: string; iconKey: string; activeColor: str
   { id: 'tiktok', label: 'TikTok Ads', iconKey: 'tads', activeColor: colors.semantic.error },
   { id: 'track', label: 'Rastreamento', iconKey: 'link', activeColor: EMBER },
   { id: 'rules', label: 'Regras IA', iconKey: 'shield', activeColor: EMBER },
+  { id: 'conexoes', label: 'Conexoes', iconKey: 'link', activeColor: EMBER },
 ];
 
 export const ROUTES: Record<TabId, string> = {
@@ -20,6 +21,7 @@ export const ROUTES: Record<TabId, string> = {
   tiktok: '/anuncios/tiktok',
   track: '/anuncios/rastreamento',
   rules: '/anuncios/regras',
+  conexoes: '/anuncios/conexoes',
 };
 
 export function AnunciosTabBar({
